@@ -4,6 +4,11 @@ import { getGrade } from "../utils/grade.js";
 
 const router = Router();
 const withGrade = (student) => ({ ...student, grade: getGrade(student.marks) });
+const sortColumns = new Map([
+  ["id", "id"],
+  ["marks", "marks"],
+  ["name", "name"],
+]);
 
 function validateStudent(body) {
   const errors = [];
@@ -24,8 +29,19 @@ function validateStudent(body) {
 
 router.get("/", async (req, res) => {
   const min = Number(req.query.minMarks ?? 0);
+  const sortColumn =
+    req.query.sort === undefined
+      ? "id"
+      : typeof req.query.sort === "string"
+        ? sortColumns.get(req.query.sort)
+        : undefined;
+
+  if (!sortColumn) {
+    return res.status(400).json({ error: "sort must be one of: id, marks, name" });
+  }
+
   const [rows] = await pool.execute(
-    "SELECT id, name, marks FROM students WHERE marks >= ? ORDER BY id",
+    `SELECT id, name, marks FROM students WHERE marks >= ? ORDER BY ${sortColumn}`,
     [min]
   );
   res.json(rows.map(withGrade));
