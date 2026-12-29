@@ -49,6 +49,17 @@ router.get("/summary", async (req, res) => {
   });
 });
 
+router.get("/search", async (req, res) => {
+  const name = String(req.query.name ?? "");
+
+  const [rows] = await pool.execute(
+    "SELECT id, name, marks FROM students WHERE name = ?",
+    [name]
+  );
+
+  res.json(rows.map(withGrade));
+});
+
 router.get("/:id", async (req, res) => {
   const [rows] = await pool.execute(
     "SELECT id, name, marks FROM students WHERE id = ?",
