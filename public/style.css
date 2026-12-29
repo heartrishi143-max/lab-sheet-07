@@ -1,0 +1,83 @@
+body {
+  margin: 0;
+  padding: 2rem 1rem;
+  background: #f1f5f9;
+  color: #1f2937;
+  font-family: Arial, sans-serif;
+}
+
+main {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 1.5rem;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 2px 8px rgb(0 0 0 / 8%);
+}
+
+h1 {
+  margin-top: 0;
+  color: #1c2759;
+}
+
+form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+input {
+  padding: 0.5rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+}
+
+button {
+  padding: 0.5rem 1rem;
+  border: 0;
+  border-radius: 6px;
+  background: #1d4ed8;
+  color: #fff;
+  cursor: pointer;
+}
+
+button.remove {
+  padding: 0.25rem 0.5rem;
+  background: none;
+  color: #b91c1c;
+}
+
+button:disabled {
+  cursor: wait;
+  opacity: 0.6;
+}
+
+#message.error {
+  color: #b91c1c;
+}
+
+#message.ok {
+  color: #15803d;
+}
+
+table {
+  width: 100%;
+  margin-top: 1rem;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  padding: 0.5rem;
+  border-bottom: 1px solid #e2e8f0;
+  text-align: left;
+}
+
+tr.fail td {
+  color: #b91c1c;
+}
+
+#summary {
+  font-weight: bold;
+}
