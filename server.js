@@ -1,5 +1,6 @@
 import express from "express";
 import studentRoutes from "./routes/students.js";
+import moduleRoutes from "./routes/modules.js";
 import { checkConnection } from "./db.js";
 
 const app = express();
@@ -8,6 +9,7 @@ const PORT = 3000;
 app.use(express.json());
 app.use(express.static("public"));
 app.use("/api/students", studentRoutes);
+app.use("/api/modules", moduleRoutes);
 
 app.use((req, res) => {
   res.status(404).json({ error: `Cannot ${req.method} ${req.url}` });

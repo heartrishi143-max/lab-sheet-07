@@ -3,6 +3,7 @@ const nameInput = document.getElementById("name");
 const marksInput = document.getElementById("marks");
 const message = document.getElementById("message");
 const rows = document.getElementById("rows");
+const moduleRows = document.getElementById("modules-rows");
 const summary = document.getElementById("summary");
 
 function showMessage(text, isError = false) {
@@ -25,7 +26,12 @@ function showStudents(students) {
     const row = document.createElement("tr");
     if (student.marks < 40) row.className = "fail";
 
-    for (const value of [student.name, student.marks, student.grade]) {
+    for (const value of [
+      student.name,
+      student.module_title || student.module_code || "—",
+      student.marks,
+      student.grade,
+    ]) {
       const cell = document.createElement("td");
       cell.textContent = value;
       row.append(cell);
@@ -43,15 +49,36 @@ function showStudents(students) {
   }
 }
 
+function showModules(modules) {
+  moduleRows.textContent = "";
+  for (const module of modules) {
+    const row = document.createElement("tr");
+    for (const value of [
+      module.code,
+      module.title,
+      module.credits,
+      module.student_count,
+    ]) {
+      const cell = document.createElement("td");
+      cell.textContent = value;
+      row.append(cell);
+    }
+    moduleRows.append(row);
+  }
+}
+
 async function loadAll() {
   try {
-    const [listResponse, summaryResponse] = await Promise.all([
+    const [listResponse, summaryResponse, modulesResponse] = await Promise.all([
       fetch("/api/students"),
       fetch("/api/students/summary"),
+      fetch("/api/modules"),
     ]);
     const students = await readResponse(listResponse);
     const result = await readResponse(summaryResponse);
+    const modules = await readResponse(modulesResponse);
     showStudents(students);
+    showModules(modules);
     summary.textContent =
       `Students: ${result.count} | Average: ${result.average} | ` +
       `Highest: ${result.highest} | Passed: ${result.passed}`;

@@ -75,10 +75,11 @@ router.get("/", async (req, res) => {
   }
 
   const [rows] = await pool.execute(
-    `SELECT id, name, marks
-     FROM students
-     WHERE marks >= ?
-     ORDER BY ${sortColumn}`,
+    `SELECT s.id, s.name, s.marks, s.module_code, m.title AS module_title
+     FROM students AS s
+     LEFT JOIN modules AS m ON m.code = s.module_code
+     WHERE s.marks >= ?
+     ORDER BY s.${sortColumn}`,
     [min]
   );
 

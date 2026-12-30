@@ -7,7 +7,7 @@ body {
 }
 
 main {
-  max-width: 720px;
+  max-width: 960px;
   margin: 0 auto;
   padding: 1.5rem;
   border-radius: 12px;
@@ -17,6 +17,11 @@ main {
 
 h1 {
   margin-top: 0;
+  color: #1c2759;
+}
+
+h2 {
+  margin-top: 2rem;
   color: #1c2759;
 }
 
@@ -72,6 +77,10 @@ td {
   padding: 0.5rem;
   border-bottom: 1px solid #e2e8f0;
   text-align: left;
+}
+
+th {
+  background: #f8fafc;
 }
 
 tr.fail td {
